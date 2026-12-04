@@ -36,6 +36,16 @@ export type FetchResultWithPagination<T> = {
   hasMore: boolean
 }
 
+/**
+ * 本の一覧購読を受け取る関数。
+ *
+ * lastDoc は続きを取得するためのカーソル。購読したページの末尾のドキュメントを渡す。
+ */
+export type SubscribeBooksSetter = (
+  books: Array<Book>,
+  lastDoc: DocumentSnapshot | null,
+) => void
+
 const booksRef = (uid: Uid) =>
   collection(db, userCollection, uid, bookCollection)
 
@@ -98,14 +108,14 @@ export const fetchBooksOperation = async (
 export const subscribeBooksOperation = (
   uid: Uid,
   pageSize: number,
-  setter: (books: Array<Book>) => void,
+  setter: SubscribeBooksSetter,
 ): Unsubscribe => {
   const q = query(booksRef(uid), orderBy('createdAt', 'desc'), limit(pageSize))
   return onSnapshot(q, (snapshot) => {
     const books = snapshot.docs.map(
       (d) => ({ bookId: d.id, ...convertDate(d.data(), dateColumns) }) as Book,
     )
-    setter(books)
+    setter(books, snapshot.docs[snapshot.docs.length - 1] ?? null)
   })
 }
 
@@ -167,7 +177,7 @@ export const subscribeBooksByGroupOperation = (
   uid: Uid,
   groupLabel: string,
   pageSize: number,
-  setter: (books: Array<Book>) => void,
+  setter: SubscribeBooksSetter,
 ): Unsubscribe => {
   const q = query(
     booksRef(uid),
@@ -179,7 +189,7 @@ export const subscribeBooksByGroupOperation = (
     const books = snapshot.docs.map(
       (d) => ({ bookId: d.id, ...convertDate(d.data(), dateColumns) }) as Book,
     )
-    setter(books)
+    setter(books, snapshot.docs[snapshot.docs.length - 1] ?? null)
   })
 }
 
@@ -214,7 +224,7 @@ export const subscribeBooksByTagOperation = (
   uid: Uid,
   tagLabel: string,
   pageSize: number,
-  setter: (books: Array<Book>) => void,
+  setter: SubscribeBooksSetter,
 ): Unsubscribe => {
   const q = query(
     booksRef(uid),
@@ -226,7 +236,7 @@ export const subscribeBooksByTagOperation = (
     const books = snapshot.docs.map(
       (d) => ({ bookId: d.id, ...convertDate(d.data(), dateColumns) }) as Book,
     )
-    setter(books)
+    setter(books, snapshot.docs[snapshot.docs.length - 1] ?? null)
   })
 }
 
