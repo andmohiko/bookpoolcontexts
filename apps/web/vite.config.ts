@@ -23,18 +23,31 @@ const config = defineConfig({
     VitePWA({
       registerType: 'autoUpdate',
       injectRegister: null,
-      includeAssets: ['favicon.ico', 'logo192.png', 'logo512.png'],
+      includeAssets: [
+        'favicon.ico',
+        'favicon.svg',
+        'apple-touch-icon.png',
+        'icon-192.png',
+        'icon-512.png',
+      ],
       manifest: {
         name: 'BookPoolContexts',
         short_name: 'BookPoolContexts',
         description: '読みたい本の管理アプリケーション',
-        theme_color: '#000000',
-        background_color: '#ffffff',
+        // ロゴの地色。起動直後のスプラッシュとブラウザのテーマカラーをアイコンの地に合わせる
+        theme_color: '#10131A',
+        background_color: '#10131A',
         display: 'standalone',
         start_url: '/ranking',
         icons: [
-          { src: 'logo192.png', sizes: '192x192', type: 'image/png' },
-          { src: 'logo512.png', sizes: '512x512', type: 'image/png', purpose: 'any maskable' },
+          { src: 'icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
+          { src: 'icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
+          {
+            src: 'favicon.svg',
+            sizes: 'any',
+            type: 'image/svg+xml',
+            purpose: 'any',
+          },
         ],
       },
       selfDestroying: true,
