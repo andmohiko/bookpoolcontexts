@@ -427,7 +427,7 @@ FR-LIST-004 を参照。
 | 優先度 | 必須 |
 
 **詳細要件:**
-- Service Worker（`sw.js`）とマニフェスト、アイコン（logo192.png / logo512.png）を提供する
+- Service Worker（`sw.js`）とマニフェスト、アイコン（favicon.ico / favicon.svg / apple-touch-icon.png / icon-192.png / icon-512.png）を提供する
 - `beforeinstallprompt` イベントをフックしてインストール可能な環境ではサイドナビに「アプリをインストール」ボタンを表示する
 - インストールボタン押下で `prompt()` を呼び出しネイティブのインストールフローを起動する
 
