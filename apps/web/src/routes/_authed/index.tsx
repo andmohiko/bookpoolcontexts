@@ -110,7 +110,13 @@ function HomePage() {
         </nav>
       )}
 
-      <BookList tag={tag} group={group} onClickBook={handleClickBook} />
+      {/* フィルタを切り替えたら取得件数を初期化するため key で再マウントさせる */}
+      <BookList
+        key={tag ? `tag:${tag}` : group ? `group:${group}` : 'all'}
+        tag={tag}
+        group={group}
+        onClickBook={handleClickBook}
+      />
 
       <Button
         className="fixed bottom-6 right-6 z-50 h-14 w-14 rounded-full shadow-lg"
