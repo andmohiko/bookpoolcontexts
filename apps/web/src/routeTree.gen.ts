@@ -17,8 +17,6 @@ import { Route as AuthedTagsRouteImport } from './routes/_authed/tags'
 import { Route as AuthedSettingsRouteImport } from './routes/_authed/settings'
 import { Route as AuthedRankingRouteImport } from './routes/_authed/ranking'
 import { Route as AuthedGroupsRouteImport } from './routes/_authed/groups'
-import { Route as AuthedAboutRouteImport } from './routes/_authed/about'
-import { Route as AuthedDemoTanstackQueryRouteImport } from './routes/_authed/demo/tanstack-query'
 
 const LoginRoute = LoginRouteImport.update({
   id: '/login',
@@ -59,87 +57,65 @@ const AuthedGroupsRoute = AuthedGroupsRouteImport.update({
   path: '/groups',
   getParentRoute: () => AuthedRoute,
 } as any)
-const AuthedAboutRoute = AuthedAboutRouteImport.update({
-  id: '/about',
-  path: '/about',
-  getParentRoute: () => AuthedRoute,
-} as any)
-const AuthedDemoTanstackQueryRoute = AuthedDemoTanstackQueryRouteImport.update({
-  id: '/demo/tanstack-query',
-  path: '/demo/tanstack-query',
-  getParentRoute: () => AuthedRoute,
-} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof AuthedIndexRoute
   '/login': typeof LoginRoute
-  '/about': typeof AuthedAboutRoute
   '/groups': typeof AuthedGroupsRoute
   '/ranking': typeof AuthedRankingRoute
   '/settings': typeof AuthedSettingsRoute
   '/tags': typeof AuthedTagsRoute
   '/shared/$sharedGroupId': typeof SharedSharedGroupIdRoute
-  '/demo/tanstack-query': typeof AuthedDemoTanstackQueryRoute
 }
 export interface FileRoutesByTo {
   '/login': typeof LoginRoute
-  '/about': typeof AuthedAboutRoute
   '/groups': typeof AuthedGroupsRoute
   '/ranking': typeof AuthedRankingRoute
   '/settings': typeof AuthedSettingsRoute
   '/tags': typeof AuthedTagsRoute
   '/shared/$sharedGroupId': typeof SharedSharedGroupIdRoute
   '/': typeof AuthedIndexRoute
-  '/demo/tanstack-query': typeof AuthedDemoTanstackQueryRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_authed': typeof AuthedRouteWithChildren
   '/login': typeof LoginRoute
-  '/_authed/about': typeof AuthedAboutRoute
   '/_authed/groups': typeof AuthedGroupsRoute
   '/_authed/ranking': typeof AuthedRankingRoute
   '/_authed/settings': typeof AuthedSettingsRoute
   '/_authed/tags': typeof AuthedTagsRoute
   '/shared/$sharedGroupId': typeof SharedSharedGroupIdRoute
   '/_authed/': typeof AuthedIndexRoute
-  '/_authed/demo/tanstack-query': typeof AuthedDemoTanstackQueryRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
     | '/login'
-    | '/about'
     | '/groups'
     | '/ranking'
     | '/settings'
     | '/tags'
     | '/shared/$sharedGroupId'
-    | '/demo/tanstack-query'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/login'
-    | '/about'
     | '/groups'
     | '/ranking'
     | '/settings'
     | '/tags'
     | '/shared/$sharedGroupId'
     | '/'
-    | '/demo/tanstack-query'
   id:
     | '__root__'
     | '/_authed'
     | '/login'
-    | '/_authed/about'
     | '/_authed/groups'
     | '/_authed/ranking'
     | '/_authed/settings'
     | '/_authed/tags'
     | '/shared/$sharedGroupId'
     | '/_authed/'
-    | '/_authed/demo/tanstack-query'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -206,41 +182,23 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthedGroupsRouteImport
       parentRoute: typeof AuthedRoute
     }
-    '/_authed/about': {
-      id: '/_authed/about'
-      path: '/about'
-      fullPath: '/about'
-      preLoaderRoute: typeof AuthedAboutRouteImport
-      parentRoute: typeof AuthedRoute
-    }
-    '/_authed/demo/tanstack-query': {
-      id: '/_authed/demo/tanstack-query'
-      path: '/demo/tanstack-query'
-      fullPath: '/demo/tanstack-query'
-      preLoaderRoute: typeof AuthedDemoTanstackQueryRouteImport
-      parentRoute: typeof AuthedRoute
-    }
   }
 }
 
 interface AuthedRouteChildren {
-  AuthedAboutRoute: typeof AuthedAboutRoute
   AuthedGroupsRoute: typeof AuthedGroupsRoute
   AuthedRankingRoute: typeof AuthedRankingRoute
   AuthedSettingsRoute: typeof AuthedSettingsRoute
   AuthedTagsRoute: typeof AuthedTagsRoute
   AuthedIndexRoute: typeof AuthedIndexRoute
-  AuthedDemoTanstackQueryRoute: typeof AuthedDemoTanstackQueryRoute
 }
 
 const AuthedRouteChildren: AuthedRouteChildren = {
-  AuthedAboutRoute: AuthedAboutRoute,
   AuthedGroupsRoute: AuthedGroupsRoute,
   AuthedRankingRoute: AuthedRankingRoute,
   AuthedSettingsRoute: AuthedSettingsRoute,
   AuthedTagsRoute: AuthedTagsRoute,
   AuthedIndexRoute: AuthedIndexRoute,
-  AuthedDemoTanstackQueryRoute: AuthedDemoTanstackQueryRoute,
 }
 
 const AuthedRouteWithChildren =
