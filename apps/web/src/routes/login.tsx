@@ -1,4 +1,5 @@
 import { createFileRoute, redirect } from '@tanstack/react-router'
+import AppLogo from '@/components/AppLogo'
 import { Button } from '@/components/ui/button'
 import { auth } from '@/lib/firebase'
 import { useFirebaseAuthContext } from '@/providers/FirebaseAuthProvider'
@@ -18,8 +19,11 @@ function LoginPage() {
 
   return (
     <main className="flex h-screen w-screen items-center justify-center">
-      <div className="flex flex-col items-center gap-6">
-        <h1 className="text-2xl font-bold">BookPoolContexts</h1>
+      <div className="flex flex-col items-center gap-8">
+        <div className="flex flex-col items-center gap-4">
+          <AppLogo className="size-20" />
+          <h1 className="text-2xl font-bold">BookPoolContexts</h1>
+        </div>
         <Button onClick={login}>Googleでログイン</Button>
       </div>
     </main>
