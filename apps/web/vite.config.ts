@@ -29,6 +29,8 @@ const config = defineConfig({
         'apple-touch-icon.png',
         'icon-192.png',
         'icon-512.png',
+        'icon-maskable-192.png',
+        'icon-maskable-512.png',
       ],
       manifest: {
         name: 'BookPoolContexts',
@@ -47,6 +49,20 @@ const config = defineConfig({
             sizes: 'any',
             type: 'image/svg+xml',
             purpose: 'any',
+          },
+          // Android の適応アイコン用。地色を端まで塗り、ロゴは中央の直径 80% の円に収める。
+          // 四隅が透過している any アイコンとは別ファイルにし、purpose は maskable のみにする。
+          {
+            src: 'icon-maskable-192.png',
+            sizes: '192x192',
+            type: 'image/png',
+            purpose: 'maskable',
+          },
+          {
+            src: 'icon-maskable-512.png',
+            sizes: '512x512',
+            type: 'image/png',
+            purpose: 'maskable',
           },
         ],
       },

@@ -427,7 +427,8 @@ FR-LIST-004 を参照。
 | 優先度 | 必須 |
 
 **詳細要件:**
-- Service Worker（`sw.js`）とマニフェスト、アイコン（favicon.ico / favicon.svg / apple-touch-icon.png / icon-192.png / icon-512.png）を提供する
+- Service Worker（`sw.js`）とマニフェスト、アイコン（favicon.ico / favicon.svg / apple-touch-icon.png / icon-192.png / icon-512.png / icon-maskable-192.png / icon-maskable-512.png）を提供する
+- Android のホーム画面では maskable アイコンを使う。地色 `#10131A` をキャンバスの端まで塗り、ロゴは中央の直径 80% の円に収める。favicon と apple-touch-icon は四隅が透過した角丸のままにする
 - `beforeinstallprompt` イベントをフックしてインストール可能な環境ではサイドナビに「アプリをインストール」ボタンを表示する
 - インストールボタン押下で `prompt()` を呼び出しネイティブのインストールフローを起動する
 
