@@ -933,7 +933,6 @@ export type UpdateRankingDtoFromAdmin = {
 | SCR-003 | グループ管理画面 | `/groups` | 必要 | グループの一覧、作成、編集、削除 |
 | SCR-004 | タグ管理画面 | `/tags` | 必要 | タグの一覧、編集、削除 |
 | SCR-005 | 設定画面 | `/settings` | 必要 | テーマ、読了非表示、ログアウト |
-| SCR-006 | About 画面 | `/about` | 必要 | アプリの説明 |
 | SCR-007 | 共有グループ閲覧画面 | `/shared/$sharedGroupId` | 不要 | 共有リンクから閲覧するパブリックページ |
 | SCR-008 | 読みたい本ランキング | `/ranking` | 必要 | 未読本の 2 択ソートとランキング表示 |
 
@@ -952,7 +951,7 @@ export type UpdateRankingDtoFromAdmin = {
                                                   ▼
                                          [削除確認ダイアログ]
 
-  [サイドナビ] ──▶ [グループ管理] / [タグ管理] / [設定] / [About]
+  [サイドナビ] ──▶ [グループ管理] / [タグ管理] / [設定]
                 └─▶ [読みたい本ランキング]
                         │
                         ├─(未作成)──▶ [作成の案内]
@@ -969,7 +968,7 @@ export type UpdateRankingDtoFromAdmin = {
 - 簡単な説明テキスト
 
 **コンポーネント:**
-- Logo
+- AppLogo
 - GoogleSignInButton
 - FeatureDescription
 
@@ -1481,8 +1480,7 @@ bookpoolcontexts/
 │   │       │       ├── groups.tsx         # /groups
 │   │       │       ├── tags.tsx           # /tags
 │   │       │       ├── settings.tsx       # /settings
-│   │       │       ├── ranking.tsx        # /ranking
-│   │       │       └── about.tsx          # /about
+│   │       │       └── ranking.tsx        # /ranking
 │   │       ├── features/
 │   │       │   ├── books/
 │   │       │   │   ├── components/        # BookList, BookCard, BookRegistrationModal, BookEditModal, DeleteBookAlertDialog
@@ -1496,7 +1494,7 @@ bookpoolcontexts/
 │   │       │   │   └── utils/              # sortEngine（マージソート / 二分挿入の純粋関数）+ sortEngine.test.ts
 │   │       │   ├── shared/                  # SharedBookList, SharedBookCard, SharedGroupHeader, useSharedGroup
 │   │       │   └── tags/                    # TagList, TagSuggestionDropdown, EditTagDialog, DeleteTagAlertDialog, useTags, useRecentTags
-│   │       ├── components/                  # 共通コンポーネント（SideNav, Header, Footer, ThemeToggle, ui/）
+│   │       ├── components/                  # 共通コンポーネント（SideNav, Header, Footer, AppLogo, ui/）
 │   │       ├── hooks/                       # useHideReadBooks, useThemeMode, useKeyboardShortcut, useDisclosure, usePWAInstall, useServiceWorker, use-mobile など
 │   │       ├── infrastructure/
 │   │       │   └── firestore/               # books.ts, groups.ts, rankings.ts, tags.ts, users.ts（Operations 層）
@@ -1754,6 +1752,7 @@ VITE_FIREBASE_APP_ID=xxx
 | 2026-10-14 | 1.5 | 読みたい本ランキング機能（FR-RANK-001〜003）を追加。`rankings` サブコレクション（ドキュメントID固定 `current`）、回答ログ + 再計算方式のソートエンジン（create はマージソート、update は二分挿入）、SCR-008 ランキング画面、`features/ranking/`（コンポーネント 10 / フック 9 / sortEngine + Vitest テスト 33 件）、`subscribeUnreadBooksOperation`、Firestore セキュリティルール追加。`arrayUnion` の深い重複排除に対応し回答と確定を 1 回の `updateDoc` にまとめる設計、update の最大比較回数を累積和 `Σ⌈log₂(n+i)⌉` に修正、除外解除は `idle` 時のみ許可 | - |
 | 2026-10-16 | 1.6 | 読了・削除した本をランキングのデータからも取り除くようにした（Issue #3）。`onUpdateBook`（`isRead` が `true` に変化）と `onDeleteBook` に `rankings/current` の同期処理を追加し、`UpdateRankingDtoFromAdmin` と `apps/functions` 側の rankings Operations を新設。`FieldValue.arrayRemove` は残りの要素の順序を保つためランキングの順位は崩れない | - |
 | 2026-11-06 | 1.7 | ランキングの本を 1 冊だけソートし直せるようにした（FR-RANK-004）。アクションモーダルに「ソートし直す」を追加し、`useRemoveFromRankingMutation` で `rankedBookIds` から当該 ID のみを取り除く。永続除外（`excludedBookIds`）とは別扱いで、取り除いた本は「ランキング未追加の本」に戻り既存の「ランキングを更新」の二分挿入ソートで順位を決め直す。専用のソート経路を作らないのは更新フローと処理が同一のため | - |
+| 2026-12-05 | 1.8 | アプリのトンマナを「読了のC」ロゴ（氷の青）に統一。`apps/web/src/styles.css` のデザイントークンをロゴ 3 色（地 `#10131A` / 文字 `#E8EEF6` / 読了チェック `#5EC8F8`）由来の色相だけで組み直し、ダークは `--background` と `--primary` がロゴ色と完全一致。ライトは `text-primary` のコントラスト確保のため同一色相で明度を落とした `oklch(0.55 0.11 230.446)` を採用。ヘッダーとログイン画面に `AppLogo` を配置。スターター残骸（About 画面 SCR-006、TanStack Query デモ、未使用の `ThemeToggle`、未使用の `--line`）を削除 | - |
 
 ---
 
