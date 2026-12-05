@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Android のホーム画面用 maskable アイコン。
+  地色 #10131A をキャンバスの端まで塗る。ロゴのパスと色は favicon.svg と同じで、
+  中央を基準に 0.8 倍し、安全領域（直径が辺の 80% の円）の内側に収めている。
+  ブラウザタブの favicon と apple-touch-icon は、これまでの角丸アイコンのままにする。
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#10131A"/>
+  <g transform="translate(256 256) scale(0.8) translate(-256 -256)">
+    <path fill="#E8EEF6" d="M376.95 137.73A184 184 0 1 0 149.62 418.46L183.42 354.89A112 112 0 1 1 321.8 184.01Z"/>
+    <path d="M232 372L300 432L462 214" fill="none" stroke="#10131A" stroke-width="104" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M232 372L300 432L462 214" fill="none" stroke="#5EC8F8" stroke-width="70" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>
